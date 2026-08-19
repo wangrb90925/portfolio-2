@@ -1,9 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Code2 } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import {
   featuredProjects,
   projectCategories,
@@ -14,7 +13,7 @@ import { staggerStep } from "@/lib/anime/constants";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { FadeIn } from "@/components/shared/fade-in";
-import { Badge } from "@/components/ui/badge";
+import { ProjectCard } from "@/components/features/projects/project-card";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -22,7 +21,9 @@ type FilterId = "all" | ProjectCategory;
 
 export function FeaturedProjectsSection() {
   const [activeFilter, setActiveFilter] = useState<FilterId>("all");
-  const spotlight = featuredProjects[featuredProjects.length - 1];
+  const [spotlightIndex, setSpotlightIndex] = useState(0);
+  const carouselProjects = featuredProjects.slice(0, 3);
+  const spotlight = carouselProjects[spotlightIndex];
 
   const filterCounts = useMemo(() => {
     const counts: Record<string, number> = { all: projects.length };
@@ -39,35 +40,99 @@ export function FeaturedProjectsSection() {
 
   const gridProjects =
     activeFilter === "all"
-      ? filteredProjects.filter((p) => p.slug !== spotlight?.slug)
+      ? filteredProjects.filter(
+          (p) => !carouselProjects.some((item) => item.slug === p.slug),
+        )
       : filteredProjects;
+
+  const showPrevious = () => {
+    setSpotlightIndex(
+      (current) =>
+        (current - 1 + carouselProjects.length) % carouselProjects.length,
+    );
+  };
+
+  const showNext = () => {
+    setSpotlightIndex((current) => (current + 1) % carouselProjects.length);
+  };
 
   return (
     <Section id="work">
       <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
         <SectionHeading
           index="02"
-          eyebrow="Work"
-          title="Selected work from recent teams"
+          eyebrow="Featured work"
+          title="Selected projects"
           description="WordPress sites, local news platforms, SaaS marketplaces, and Shopify storefronts."
         />
-        <Button
-          nativeButton={false}
-          render={<Link href="/projects" />}
-          variant="outline"
-          className="shrink-0 border-border"
-        >
-          Full archive
-          <ArrowRight className="size-4" />
-        </Button>
+        <div className="flex items-center gap-2">
+          {carouselProjects.length > 1 && activeFilter === "all" && (
+            <div className="hidden items-center gap-2 md:flex">
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={showPrevious}
+                aria-label="Previous featured project"
+                className="size-9 rounded-xl border-border"
+              >
+                <ChevronLeft className="size-4" />
+              </Button>
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={showNext}
+                aria-label="Next featured project"
+                className="size-9 rounded-xl border-border"
+              >
+                <ChevronRight className="size-4" />
+              </Button>
+            </div>
+          )}
+          <Button
+            nativeButton={false}
+            render={<Link href="/projects" />}
+            variant="outline"
+            className="shrink-0 border-border"
+          >
+            Full archive
+            <ArrowRight className="size-4" />
+          </Button>
+        </div>
       </div>
 
       {spotlight && activeFilter === "all" && (
         <FadeIn className="mt-14">
-          <p className="mb-4 font-mono text-xs tracking-wide text-brand uppercase">
-            Featured project
-          </p>
-          <ProjectCard project={spotlight} featured />
+          <ProjectCard
+            project={spotlight}
+            featured
+            index={spotlightIndex}
+          />
+          {carouselProjects.length > 1 && (
+            <div className="mt-4 flex items-center justify-between md:hidden">
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={showPrevious}
+                aria-label="Previous featured project"
+                className="size-10 rounded-xl border-border"
+              >
+                <ChevronLeft className="size-4" />
+              </Button>
+              <p className="font-mono text-xs text-muted-foreground">
+                {String(spotlightIndex + 1).padStart(2, "0")} /{" "}
+                {String(carouselProjects.length).padStart(2, "0")}
+              </p>
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={showNext}
+                aria-label="Next featured project"
+                className="size-10 rounded-xl border-border"
+              >
+                <ChevronRight className="size-4" />
+              </Button>
+            </div>
+          )}
         </FadeIn>
       )}
 
@@ -98,7 +163,10 @@ export function FeaturedProjectsSection() {
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {gridProjects.map((project, index) => (
           <FadeIn key={project.slug} delay={index * staggerStep}>
-            <ProjectCard project={project} />
+            <ProjectCard
+              project={project}
+              index={projects.findIndex((item) => item.slug === project.slug)}
+            />
           </FadeIn>
         ))}
       </div>
@@ -141,103 +209,5 @@ function FilterPill({
         {String(count).padStart(2, "0")}
       </span>
     </button>
-  );
-}
-
-function ProjectCard({
-  project,
-  featured = false,
-}: {
-  project: (typeof projects)[number];
-  featured?: boolean;
-}) {
-  return (
-    <article
-      className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:border-brand/30 hover:shadow-[0_0_40px_-12px_oklch(from_var(--brand)_l_c_h_/_0.12)]",
-        featured && "lg:flex-row lg:items-stretch",
-      )}
-    >
-      <Link
-        href={`/projects/${project.slug}`}
-        className={cn(
-          "relative block overflow-hidden",
-          featured ? "lg:w-3/5" : "w-full",
-        )}
-        aria-label={`View case study: ${project.title}`}
-      >
-        <div
-          className={cn(
-            "relative overflow-hidden bg-surface",
-            featured ? "aspect-[16/10] lg:h-full lg:min-h-[320px]" : "aspect-[16/10]",
-          )}
-        >
-          <Image
-            src={project.image}
-            alt=""
-            fill
-            className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-            sizes={
-              featured
-                ? "(max-width: 1024px) 100vw, 60vw"
-                : "(max-width: 768px) 100vw, 33vw"
-            }
-          />
-        </div>
-      </Link>
-
-      <div
-        className={cn(
-          "flex flex-1 flex-col p-6 lg:p-7",
-          featured && "lg:justify-center",
-        )}
-      >
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h3
-              className={cn(
-                "mt-1.5 font-semibold tracking-tight text-foreground",
-                featured ? "text-2xl" : "text-lg",
-              )}
-            >
-              <Link
-                href={`/projects/${project.slug}`}
-                className="inline-flex items-center gap-1 transition-colors hover:text-brand"
-              >
-                {project.title}
-                <ArrowUpRight className="size-4 opacity-0 transition-opacity group-hover:opacity-100" />
-              </Link>
-            </h3>
-          </div>
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${project.title} source on GitHub`}
-              className="rounded-md p-2 text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
-            >
-              <Code2 className="size-4" />
-            </a>
-          )}
-        </div>
-
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-          {project.description}
-        </p>
-
-        <div className="mt-5 flex flex-wrap gap-1.5">
-          {project.technologies.slice(0, featured ? 6 : 4).map((tech) => (
-            <Badge
-              key={tech}
-              variant="outline"
-              className="border-border bg-surface/50 font-mono text-[11px] font-normal"
-            >
-              {tech}
-            </Badge>
-          ))}
-        </div>
-      </div>
-    </article>
   );
 }

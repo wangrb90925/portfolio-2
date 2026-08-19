@@ -15,7 +15,7 @@ export function ReadmeSection() {
       <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <FadeIn>
           <SectionHeading
-            index="04"
+            index="05"
             eyebrow="About"
             title="The engineer behind the work"
           />

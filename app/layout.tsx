@@ -5,6 +5,8 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { ScrollProgress } from "@/components/shared/scroll-progress";
 import { BackToTop } from "@/components/shared/back-to-top";
+import { IntroSplash } from "@/components/shared/intro-splash";
+import { CommandTerminal } from "@/components/features/terminal/command-terminal";
 import { Toaster } from "@/components/ui/sonner";
 import { createMetadata } from "@/lib/metadata";
 import { createPersonJsonLd, createWebsiteJsonLd } from "@/lib/structured-data";
@@ -33,6 +35,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
@@ -62,15 +65,20 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <noscript>
+          <style>{`.intro-splash{display:none!important}`}</style>
+        </noscript>
         <ThemeProvider>
+          <IntroSplash />
           <ScrollProgress />
           <SiteHeader />
           <main id="main-content" className="flex-1">
             {children}
           </main>
           <SiteFooter />
+          <CommandTerminal />
           <BackToTop />
-          <Toaster richColors position="bottom-right" />
+          <Toaster richColors position="bottom-left" />
         </ThemeProvider>
         <Analytics />
       </body>

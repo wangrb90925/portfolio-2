@@ -28,7 +28,7 @@ export function BackToTop() {
       onClick={scrollToTop}
       aria-label="Back to top"
       className={cn(
-        "fixed right-6 bottom-6 z-50 size-10 rounded-full shadow-lg transition-all duration-300",
+        "fixed right-6 bottom-24 z-50 size-10 rounded-full shadow-lg transition-all duration-300",
         visible
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-4 opacity-0",

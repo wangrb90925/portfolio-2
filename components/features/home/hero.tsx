@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/constants/site";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
+import { HighlightedText } from "@/components/shared/highlighted-text";
 import { MountIn } from "@/components/shared/mount-in";
+import { RotatingText } from "@/components/shared/rotating-text";
 
 export function Hero() {
   return (
@@ -17,73 +19,51 @@ export function Hero() {
       </div>
 
       <Container>
-        <div className="grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          <MountIn>
-            <p className="font-mono text-xs tracking-[0.2em] text-brand uppercase">
-              {siteConfig.hero.eyebrow}
-            </p>
+        <MountIn className="max-w-3xl">
+          <p className="font-mono text-xs tracking-[0.2em] text-brand uppercase">
+            {siteConfig.hero.greeting}
+          </p>
 
-            <h1 className="text-balance mt-4 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
-              {siteConfig.hero.headline}
-            </h1>
+          <h1 className="mt-4 text-5xl font-semibold tracking-tight text-foreground sm:text-6xl lg:text-7xl lg:leading-[1.02]">
+            {siteConfig.hero.name}
+          </h1>
 
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              {siteConfig.hero.subheadline}
-            </p>
+          <p className="mt-4 text-xl font-light text-muted-foreground lg:text-2xl">
+            A full stack developer focused on{" "}
+            <RotatingText
+              items={siteConfig.hero.roles}
+              className="font-medium text-brand"
+            />
+          </p>
 
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Button
-                nativeButton={false}
-                render={<Link href="/projects" />}
-                size="lg"
-                className="h-12 bg-brand px-7 text-brand-foreground hover:bg-brand/90"
-              >
-                View selected work
-                <ArrowRight className="size-4" />
-              </Button>
-              <Button
-                nativeButton={false}
-                render={<Link href="/contact" />}
-                variant="outline"
-                size="lg"
-                className="h-12 border-border bg-transparent px-7 hover:bg-surface"
-              >
-                Start a project
-              </Button>
-            </div>
-          </MountIn>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            <HighlightedText
+              text={siteConfig.hero.subheadline}
+              highlights={siteConfig.hero.highlights}
+            />
+          </p>
 
-          <MountIn delay={0.2} className="grid grid-cols-2 gap-3 sm:gap-4">
-            {siteConfig.stats.map((stat, i) => (
-              <div
-                key={stat.label}
-                className={`signal-glow rounded-xl border border-border bg-card/80 p-5 backdrop-blur-sm ${
-                  i === 0 ? "col-span-2 sm:col-span-1" : ""
-                }`}
-              >
-                <p className="font-mono text-2xl font-medium text-foreground md:text-3xl">
-                  {stat.value}
-                </p>
-                <p className="mt-1 text-sm text-muted-foreground">{stat.label}</p>
-              </div>
-            ))}
-
-            <div className="signal-glow col-span-2 rounded-xl border border-border bg-card/80 p-5 backdrop-blur-sm">
-              <p className="font-mono text-xs tracking-wide text-muted-foreground uppercase">
-                Focus
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-foreground">
-                React, TypeScript, and Node.js — with PostgreSQL, MySQL,
-                WordPress, and Shopify when the product needs them.
-              </p>
-            </div>
-
-            <div className="signal-glow col-span-2 flex items-center gap-2 rounded-xl border border-border bg-card/80 px-5 py-4 backdrop-blur-sm">
-              <MapPin className="size-4 shrink-0 text-brand" aria-hidden />
-              <p className="text-sm text-muted-foreground">{siteConfig.location}</p>
-            </div>
-          </MountIn>
-        </div>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Button
+              nativeButton={false}
+              render={<Link href="/projects" />}
+              size="lg"
+              className="h-12 bg-brand px-7 text-brand-foreground hover:bg-brand/90"
+            >
+              View selected work
+              <ArrowRight className="size-4" />
+            </Button>
+            <Button
+              nativeButton={false}
+              render={<Link href="/contact" />}
+              variant="outline"
+              size="lg"
+              className="h-12 border-border bg-transparent px-7 hover:border-brand/40 hover:bg-surface hover:text-brand"
+            >
+              Start a project
+            </Button>
+          </div>
+        </MountIn>
       </Container>
     </section>
   );

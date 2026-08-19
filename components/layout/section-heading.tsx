@@ -43,7 +43,12 @@ export function SectionHeading({
           )}
         </div>
       )}
-      <h2 className="text-balance text-3xl font-semibold tracking-tight text-foreground md:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
+      <h2
+        className={cn(
+          "text-balance text-3xl font-semibold tracking-tight text-foreground md:text-4xl lg:text-[2.75rem] lg:leading-[1.15]",
+          align === "left" && "brand-underline",
+        )}
+      >
         {title}
       </h2>
       {description && (

@@ -22,70 +22,19 @@ export default function AboutPage() {
   return (
     <>
       <Section className="pb-12 md:pb-16">
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          <div>
-            <SectionHeading
-              index="01"
-              eyebrow="About"
-              title={`I'm ${siteConfig.name} — full stack web development`}
-              description={siteConfig.tagline}
-              immediate
-            />
-            <div className="mt-8 max-w-2xl space-y-4 leading-relaxed text-muted-foreground">
-              {aboutContent.bio.split("\n\n").map((paragraph, index) => (
-                <FadeIn key={paragraph.slice(0, 40)} delay={0.15 + index * staggerStep}>
-                  <p>{paragraph}</p>
-                </FadeIn>
-              ))}
-            </div>
-          </div>
-
-          <FadeIn delay={0.2}>
-            <div className="signal-glow rounded-2xl border border-border bg-card p-7 md:p-8">
-              <p className="font-mono text-xs tracking-wide text-muted-foreground uppercase">
-                At a glance
-              </p>
-              <dl className="mt-6 space-y-5">
-                {siteConfig.stats.map((stat) => (
-                  <div key={stat.label}>
-                    <dt className="font-mono text-2xl font-medium text-foreground">
-                      {stat.value}
-                    </dt>
-                    <dd className="mt-0.5 text-sm text-muted-foreground">
-                      {stat.label}
-                    </dd>
-                  </div>
-                ))}
-                <div className="border-t border-border pt-5">
-                  <dt className="font-mono text-xs text-muted-foreground uppercase">
-                    Location
-                  </dt>
-                  <dd className="mt-1 text-sm text-foreground">
-                    {siteConfig.location}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-xs text-muted-foreground uppercase">
-                    Languages
-                  </dt>
-                  <dd className="mt-1 text-sm text-foreground">
-                    {aboutContent.languages.join(" · ")}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-xs text-muted-foreground uppercase">
-                    Education
-                  </dt>
-                  <dd className="mt-1 text-sm text-foreground">
-                    {aboutContent.education.degree}
-                  </dd>
-                  <dd className="mt-0.5 text-sm text-muted-foreground">
-                    {aboutContent.education.school}
-                  </dd>
-                </div>
-              </dl>
-            </div>
-          </FadeIn>
+        <SectionHeading
+          index="01"
+          eyebrow="About"
+          title={`I'm ${siteConfig.name} — full stack web development`}
+          description={siteConfig.tagline}
+          immediate
+        />
+        <div className="mt-8 max-w-2xl space-y-4 leading-relaxed text-muted-foreground">
+          {aboutContent.bio.split("\n\n").map((paragraph, index) => (
+            <FadeIn key={paragraph.slice(0, 40)} delay={0.15 + index * staggerStep}>
+              <p>{paragraph}</p>
+            </FadeIn>
+          ))}
         </div>
       </Section>
 

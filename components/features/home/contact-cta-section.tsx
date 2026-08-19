@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Code2, Mail } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { siteConfig } from "@/constants/site";
 import { Section } from "@/components/layout/section";
 import { FadeIn } from "@/components/shared/fade-in";
@@ -16,14 +16,21 @@ export function ContactCtaSection() {
             aria-hidden
             className="pointer-events-none absolute -top-32 -right-32 size-80 rounded-full bg-brand/10 blur-[80px]"
           />
+          <div
+            aria-hidden
+            className="signal-scanlines pointer-events-none absolute inset-0 opacity-40"
+          />
 
           <div className="relative mx-auto max-w-2xl text-center">
-            <h2 className="text-balance text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
-              Have an exciting project you need help with?
+            <p className="font-mono text-xs tracking-[0.2em] text-brand uppercase">
+              Let&apos;s talk
+            </p>
+            <h2 className="text-balance mt-3 text-4xl font-semibold tracking-tight text-foreground md:text-5xl lg:text-6xl">
+              Want to connect?
             </h2>
-            <p className="mt-4 text-lg text-muted-foreground">
-              Send a message or reach out directly — I typically respond within
-              a day.
+            <p className="mt-5 text-lg text-muted-foreground">
+              Have an exciting project you need help with? Send a message — I
+              typically respond within a day.
             </p>
 
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -41,26 +48,12 @@ export function ContactCtaSection() {
                 render={<Link href={`mailto:${siteConfig.email}`} />}
                 variant="outline"
                 size="lg"
-                className="h-12 border-border px-7"
+                className="h-12 border-border px-7 hover:border-brand/40 hover:text-brand"
               >
                 <Mail className="size-4" />
                 {siteConfig.email}
               </Button>
             </div>
-
-            {siteConfig.social.github ? (
-              <div className="mt-8 flex items-center justify-center">
-                <a
-                  href={siteConfig.social.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  <Code2 className="size-4" />
-                  GitHub
-                </a>
-              </div>
-            ) : null}
           </div>
         </div>
       </FadeIn>

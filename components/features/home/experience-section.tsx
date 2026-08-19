@@ -15,7 +15,7 @@ export function ExperienceSection() {
   return (
     <Section id="experience">
       <SectionHeading
-        index="03"
+        index="04"
         eyebrow="Experience"
         title="Professional experience"
         description="Four years building web applications across SaaS products, business platforms, and CMS storefronts."

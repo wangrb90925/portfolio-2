@@ -13,10 +13,26 @@ export const siteConfig: SiteConfig = {
   location: "Puebla, Mexico",
   tagline: "Full Stack Developer · React, TypeScript & Node.js",
   hero: {
+    greeting: "Hello! I'm",
+    name: "Jared Serrano",
     eyebrow: "Full Stack Developer",
     headline: "I build reliable web applications that teams can ship and maintain",
     subheadline:
       "Responsive React interfaces, Express REST APIs, and PostgreSQL or MySQL data layers — with WordPress and Shopify when a product needs a CMS or storefront.",
+    roles: [
+      "React & TypeScript",
+      "Node.js & Express",
+      "WordPress & Shopify",
+    ],
+    highlights: [
+      "React",
+      "TypeScript",
+      "Express",
+      "PostgreSQL",
+      "MySQL",
+      "WordPress",
+      "Shopify",
+    ],
   },
   social: {},
   stats: [

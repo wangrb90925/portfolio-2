@@ -18,7 +18,10 @@ export function SiteFooter() {
             >
               {siteConfig.name}
             </Link>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-3 font-mono text-xs tracking-[0.2em] text-brand uppercase">
+              Want to connect?
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               {siteConfig.tagline}. Building maintainable web applications with
               React, TypeScript, Node.js, and Express.
             </p>

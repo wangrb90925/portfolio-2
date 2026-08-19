@@ -29,7 +29,7 @@ export default function Image() {
             fontSize: 22,
             letterSpacing: "0.28em",
             textTransform: "uppercase",
-            color: "#5ee0d0",
+            color: "#7ddeb0",
           }}
         >
           {siteConfig.hero.eyebrow}

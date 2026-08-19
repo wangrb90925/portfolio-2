@@ -2,12 +2,10 @@
 
 import { Layers, Monitor, Palette } from "lucide-react";
 import { expertisePillars } from "@/constants/expertise";
-import { techStack } from "@/constants/skills";
 import { staggerStep } from "@/lib/anime/constants";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { FadeIn } from "@/components/shared/fade-in";
-import { TechIcon } from "@/components/shared/tech-icon";
 
 const icons = [Layers, Monitor, Palette];
 
@@ -26,7 +24,11 @@ export function ExpertiseSection() {
           const Icon = icons[index] ?? Layers;
           return (
             <FadeIn key={pillar.id} delay={index * staggerStep}>
-              <article className="signal-glow group h-full rounded-xl border border-border bg-card p-6 transition-colors hover:border-brand/25 lg:p-7">
+              <article className="signal-glow group relative h-full overflow-hidden rounded-xl border border-border bg-card p-6 transition-colors hover:border-brand/25 lg:p-7">
+                <div
+                  aria-hidden
+                  className="shine-sweep pointer-events-none absolute inset-0 -translate-x-full transition-transform duration-700 group-hover:translate-x-full"
+                />
                 <div className="flex size-11 items-center justify-center rounded-lg border border-border bg-surface transition-colors group-hover:border-brand/30">
                   <Icon className="size-5 text-brand" aria-hidden />
                 </div>
@@ -42,26 +44,6 @@ export function ExpertiseSection() {
           );
         })}
       </div>
-
-      <FadeIn delay={0.2} className="mt-10">
-        <div className="rounded-xl border border-border bg-card p-6 lg:p-7">
-          <p className="font-mono text-xs tracking-wide text-muted-foreground uppercase">
-            Core stack
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {techStack.map((tech) => (
-              <span
-                key={tech}
-                title={tech}
-                aria-label={tech}
-                className="flex size-10 items-center justify-center rounded-lg border border-border bg-surface transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:scale-105 hover:border-brand/30"
-              >
-                <TechIcon name={tech} className="size-5" />
-              </span>
-            ))}
-          </div>
-        </div>
-      </FadeIn>
     </Section>
   );
 }

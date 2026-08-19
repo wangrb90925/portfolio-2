@@ -71,9 +71,13 @@ export interface SiteConfig {
   location: string;
   tagline: string;
   hero: {
+    greeting: string;
+    name: string;
     eyebrow: string;
     headline: string;
     subheadline: string;
+    roles: string[];
+    highlights: string[];
   };
   social: {
     github?: string;

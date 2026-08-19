@@ -7,8 +7,6 @@ import { Menu } from "lucide-react";
 import { siteConfig } from "@/constants/site";
 import { mainNav } from "@/constants/navigation";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
-import { Button } from "@/components/ui/button";
-import { Container } from "@/components/layout/container";
 import {
   Sheet,
   SheetContent,
@@ -35,15 +33,15 @@ export function SiteHeader() {
   };
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 transition-all duration-300",
-        scrolled
-          ? "border-b border-border/50 bg-background/85 backdrop-blur-xl"
-          : "bg-transparent",
-      )}
-    >
-      <Container as="div" className="flex h-16 items-center justify-between lg:h-[4.5rem]">
+    <header className="sticky top-0 z-50 px-3 pt-3 pb-2">
+      <div
+        className={cn(
+          "mx-auto flex h-14 max-w-7xl items-center justify-between rounded-2xl border px-3 transition-all duration-300 lg:h-16 lg:px-4",
+          scrolled
+            ? "border-border/60 bg-background/80 shadow-lg backdrop-blur-xl"
+            : "border-border/40 bg-background/55 shadow-sm backdrop-blur-md",
+        )}
+      >
         <Link
           href="/"
           className="group flex items-center gap-2 font-mono text-sm tracking-tight text-foreground"
@@ -59,39 +57,28 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
+        <nav
+          className="hidden items-center gap-1 md:flex"
+          aria-label="Main"
+        >
           {mainNav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={cn(
-                "rounded-md px-3.5 py-2 font-mono text-sm transition-colors",
+                "rounded-lg px-3.5 py-1.5 font-mono text-sm transition-all duration-200",
                 isActive(item.href)
-                  ? "text-foreground"
+                  ? "bg-brand text-brand-foreground"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
-              <span className="text-muted-foreground/50">{"//"}</span>{" "}
-              {item.label.toLowerCase()}
+              {item.label}
             </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href={`mailto:${siteConfig.email}`}
-            className="hidden items-center gap-1.5 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground lg:inline-flex"
-          >
-            {siteConfig.email}
-          </a>
           <ThemeToggle />
-          <Button
-            nativeButton={false}
-            render={<Link href="/contact" />}
-            className="hidden h-9 bg-brand px-4 text-brand-foreground hover:bg-brand/90 sm:inline-flex"
-          >
-            Let&apos;s talk
-          </Button>
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger
@@ -120,18 +107,11 @@ export function SiteHeader() {
                     {item.label}
                   </Link>
                 ))}
-                <Button
-                  nativeButton={false}
-                  render={<Link href="/contact" onClick={() => setOpen(false)} />}
-                  className="mt-4 bg-brand text-brand-foreground hover:bg-brand/90"
-                >
-                  Let&apos;s talk
-                </Button>
               </nav>
             </SheetContent>
           </Sheet>
         </div>
-      </Container>
+      </div>
     </header>
   );
 }
