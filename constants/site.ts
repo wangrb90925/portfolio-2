@@ -1,28 +1,27 @@
 import type { SiteConfig } from "@/types";
 
 export const siteConfig: SiteConfig = {
-  name: "Wang Louin",
-  title: "Wang Louin — Senior Full Stack Developer",
+  name: "Jared Serrano",
+  fullName: "Jared Raí Serrano Navarro",
+  title: "Jared Serrano — Full Stack Developer",
   description:
-    "Senior Full Stack Developer specializing in AI applications, automation systems, web platforms, and mobile-first solutions. React, Next.js, OpenAI, n8n, and cloud deployment.",
+    "Full Stack Developer in Puebla, Mexico. I build web applications with React, TypeScript, Node.js, and Express — plus PostgreSQL, MySQL, WordPress, and Shopify.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
     "http://localhost:3000",
-  email: "wanglouinrb90925@gmail.com",
-  location: "Dalian, China",
-  tagline: "Senior Full Stack Developer · AI & Automation",
+  email: "jared.serrano.dev@gmail.com",
+  location: "Puebla, Mexico",
+  tagline: "Full Stack Developer · React, TypeScript & Node.js",
   hero: {
-    eyebrow: "Senior Full Stack Developer",
-    headline: "I build scalable AI-powered products and automation systems that perform",
+    eyebrow: "Full Stack Developer",
+    headline: "I build reliable web applications that teams can ship and maintain",
     subheadline:
-      "From OpenAI integrations and n8n workflows to full stack web apps and cloud deployment — clean architecture, fast delivery, and reliable long-term solutions.",
+      "Responsive React interfaces, Express REST APIs, and PostgreSQL or MySQL data layers — with WordPress and Shopify when a product needs a CMS or storefront.",
   },
-  social: {
-    github: "https://github.com/wangrb90925",
-  },
+  social: {},
   stats: [
-    { label: "Years Experience", value: "15+" },
-    { label: "Projects Delivered", value: "35+" },
-    { label: "Client Satisfaction", value: "100%" },
+    { label: "Years Experience", value: "4" },
+    { label: "Teams", value: "4" },
+    { label: "Languages", value: "ES / EN" },
   ],
 };

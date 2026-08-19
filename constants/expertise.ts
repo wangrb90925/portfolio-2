@@ -1,39 +1,39 @@
 export const expertisePillars = [
   {
-    id: "ai",
-    title: "AI & Automation",
-    subtitle: "OpenAI · n8n · AI Agents",
+    id: "frontend",
+    title: "Frontend Engineering",
+    subtitle: "React · TypeScript · JavaScript",
     description:
-      "AI-powered applications, custom automation workflows, and intelligent agents integrated into production systems.",
+      "Responsive interfaces, reusable components, forms, and data-driven UI with HTML5, CSS3, and SCSS.",
   },
   {
-    id: "engineering",
-    title: "Full-Stack Engineering",
-    subtitle: "React · Next.js · FastAPI · Node.js",
+    id: "backend",
+    title: "Backend & APIs",
+    subtitle: "Node.js · Express.js · PHP",
     description:
-      "Scalable web platforms, SaaS dashboards, and API integrations built with modern frameworks and clean architecture.",
+      "REST APIs, business logic, validation, integrations, and data processing for web applications and SaaS products.",
   },
   {
-    id: "cloud",
-    title: "Cloud & Deployment",
-    subtitle: "AWS · Vercel · Docker · Supabase",
+    id: "commerce",
+    title: "CMS & eCommerce",
+    subtitle: "WordPress · Shopify · PostgreSQL · MySQL",
     description:
-      "Cloud deployment, containerization, and infrastructure setup — from development through production maintenance.",
+      "Theme customization, storefront changes, and application data on PostgreSQL or MySQL — including query work and basic optimization.",
   },
 ] as const;
 
 export const readmeContent = {
   title: "README.md",
   intro:
-    "Senior Full Stack Developer building AI applications, automation systems, and high-performance web platforms.",
+    "Full Stack Developer building web applications with React, TypeScript, Node.js, and Express.",
   paragraphs: [
-    "I specialize in OpenAI integrations, n8n workflows, and full stack development with React, Next.js, FastAPI, and Supabase — delivering products from planning through deployment.",
-    "Focused on clean architecture, fast performance, and reliable long-term solutions for startups and growing businesses.",
+    "I work across frontend modules, REST APIs, and PostgreSQL or MySQL — and I can take on WordPress or Shopify work when a product needs a CMS or storefront.",
+    "Focused on clean, maintainable code, debugging, testing, and shipping reliable features with Agile teams.",
   ],
   quote: {
-    text: "Let's build something great together.",
-    author: "Wang Louin",
+    text: "Write code that the next person on the team can understand and change.",
+    author: "Jared Serrano",
   },
   funFact:
-    "I often prototype AI workflows in n8n before wiring them into production backends.",
+    "I still reach for Postman and Swagger first when an API integration starts to drift.",
 };

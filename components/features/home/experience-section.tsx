@@ -18,7 +18,7 @@ export function ExperienceSection() {
         index="03"
         eyebrow="Experience"
         title="Professional experience"
-        description="Six years shipping software where design quality and engineering reliability both matter."
+        description="Four years building web applications across SaaS products, business platforms, and CMS storefronts."
       />
 
       <div className="mt-14 space-y-4">

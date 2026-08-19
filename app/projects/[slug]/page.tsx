@@ -128,7 +128,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   Role
                 </dt>
                 <dd className="mt-1 text-sm font-medium text-foreground">
-                  Full-stack design &amp; development
+                  Full-stack development
                 </dd>
               </div>
               <div>
@@ -168,6 +168,25 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </div>
           </div>
         </FadeIn>
+        {project.images.length > 1 ? (
+          <div className="mt-5 grid gap-5 sm:grid-cols-2">
+            {project.images.slice(1).map((src, index) => (
+              <FadeIn key={src} delay={0.1 + index * staggerStep}>
+                <div className="signal-glow overflow-hidden rounded-2xl border border-border bg-surface">
+                  <div className="relative aspect-[16/10] w-full">
+                    <Image
+                      src={src}
+                      alt={`${project.title} screen ${index + 2}`}
+                      fill
+                      className="object-cover object-top"
+                      sizes="(max-width: 768px) 100vw, 640px"
+                    />
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        ) : null}
       </Container>
 
       <Section className="border-t border-border bg-surface/40 pt-16 md:pt-20">

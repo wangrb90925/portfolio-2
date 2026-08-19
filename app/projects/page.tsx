@@ -3,7 +3,8 @@ import { ProjectsArchive } from "@/components/features/projects/projects-archive
 
 export const metadata = createMetadata({
   title: "Projects",
-  description: "Portfolio of web applications, SaaS platforms, and design systems.",
+  description:
+    "Selected work: WordPress sites, local news platforms, SaaS marketplaces, and Shopify storefronts.",
   path: "/projects",
 });
 

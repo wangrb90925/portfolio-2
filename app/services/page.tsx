@@ -47,7 +47,7 @@ const engagementModels = [
 export const metadata = createMetadata({
   title: "Services",
   description:
-    "Full-stack development, UI/UX design, and technical consulting services.",
+    "Full-stack development with React, TypeScript, Node.js, Express, WordPress, and Shopify.",
   path: "/services",
 });
 
@@ -58,8 +58,8 @@ export default function ServicesPage() {
         <SectionHeading
           index="01"
           eyebrow="Services"
-          title="End-to-end product engineering"
-          description="From architecture and interface design through deployment — one partner for the full stack."
+          title="Full-stack web development"
+          description="React interfaces, Express APIs, databases, and CMS or storefront work when the product needs it."
           immediate
         />
       </Section>

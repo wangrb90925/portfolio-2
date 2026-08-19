@@ -37,7 +37,7 @@ export function ProjectsArchive() {
         index="01"
         eyebrow="Archive"
         title="My projects"
-        description="A complete record of shipped work — SaaS, commerce, and platform engineering."
+        description="WordPress sites, local news platforms, SaaS marketplaces, and Shopify storefronts."
         immediate
       />
 

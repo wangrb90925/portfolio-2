@@ -1,44 +1,34 @@
 import type { IconType } from "react-icons";
-import { FaAws } from "react-icons/fa6";
-import { RiOpenaiFill } from "react-icons/ri";
 import {
-  SiDigitalocean,
   SiDocker,
   SiExpress,
-  SiFastapi,
-  SiMongodb,
-  SiN8N,
-  SiNextdotjs,
+  SiGit,
+  SiJavascript,
+  SiMysql,
   SiNodedotjs,
+  SiPhp,
   SiPostgresql,
-  SiPython,
   SiReact,
-  SiSupabase,
-  SiTailwindcss,
+  SiShopify,
   SiTypescript,
-  SiVercel,
+  SiWordpress,
 } from "react-icons/si";
 import { getTechBrand } from "@/constants/tech-brands";
 import { cn } from "@/lib/utils";
 
 const techIcons = {
-  "Next.js": SiNextdotjs,
   React: SiReact,
   TypeScript: SiTypescript,
+  JavaScript: SiJavascript,
   "Node.js": SiNodedotjs,
-  Python: SiPython,
-  FastAPI: SiFastapi,
-  PostgreSQL: SiPostgresql,
-  MongoDB: SiMongodb,
-  Supabase: SiSupabase,
-  OpenAI: RiOpenaiFill,
-  n8n: SiN8N,
-  "Tailwind CSS": SiTailwindcss,
-  Docker: SiDocker,
-  AWS: FaAws,
-  DigitalOcean: SiDigitalocean,
-  Vercel: SiVercel,
   Express: SiExpress,
+  PostgreSQL: SiPostgresql,
+  MySQL: SiMysql,
+  PHP: SiPhp,
+  WordPress: SiWordpress,
+  Shopify: SiShopify,
+  Docker: SiDocker,
+  Git: SiGit,
 } satisfies Record<string, IconType>;
 
 export type TechName = keyof typeof techIcons;

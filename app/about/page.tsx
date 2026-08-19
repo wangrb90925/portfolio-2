@@ -27,7 +27,7 @@ export default function AboutPage() {
             <SectionHeading
               index="01"
               eyebrow="About"
-              title={`I'm ${siteConfig.name} — AI-powered full stack development`}
+              title={`I'm ${siteConfig.name} — full stack web development`}
               description={siteConfig.tagline}
               immediate
             />
@@ -64,6 +64,25 @@ export default function AboutPage() {
                     {siteConfig.location}
                   </dd>
                 </div>
+                <div>
+                  <dt className="font-mono text-xs text-muted-foreground uppercase">
+                    Languages
+                  </dt>
+                  <dd className="mt-1 text-sm text-foreground">
+                    {aboutContent.languages.join(" · ")}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-xs text-muted-foreground uppercase">
+                    Education
+                  </dt>
+                  <dd className="mt-1 text-sm text-foreground">
+                    {aboutContent.education.degree}
+                  </dd>
+                  <dd className="mt-0.5 text-sm text-muted-foreground">
+                    {aboutContent.education.school}
+                  </dd>
+                </div>
               </dl>
             </div>
           </FadeIn>
@@ -75,7 +94,7 @@ export default function AboutPage() {
           index="02"
           eyebrow="Experience"
           title="Where I've shipped"
-          description="A track record across agencies, startups, and independent client work."
+          description="Roles across SaaS products, business applications, and CMS or storefront work."
         />
         <div className="mt-14 grid gap-4 md:grid-cols-2">
           {experience.map((item, index) => (
@@ -123,7 +142,7 @@ export default function AboutPage() {
           index="03"
           eyebrow="Values"
           title="Principles behind the work"
-          description="How I approach every engagement — whether it's a two-week sprint or a multi-month platform build."
+          description="How I work with product, design, QA, and other developers."
         />
         <div className="mt-14 grid gap-4 md:grid-cols-3">
           {aboutContent.values.map((value, index) => (
@@ -150,7 +169,7 @@ export default function AboutPage() {
           index="04"
           eyebrow="Process"
           title="From discovery to launch"
-          description="A structured approach that keeps stakeholders aligned and scope under control."
+          description="A straightforward loop from requirements to review and deploy."
         />
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {aboutContent.process.map((step, index) => (

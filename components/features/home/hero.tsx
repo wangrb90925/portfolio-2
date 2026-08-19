@@ -73,8 +73,8 @@ export function Hero() {
                 Focus
               </p>
               <p className="mt-2 text-sm leading-relaxed text-foreground">
-                Full-stack product engineering — strategy, interface design, and
-                production systems that scale.
+                React, TypeScript, and Node.js — with PostgreSQL, MySQL,
+                WordPress, and Shopify when the product needs them.
               </p>
             </div>
 

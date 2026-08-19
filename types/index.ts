@@ -63,6 +63,7 @@ export interface NavItem {
 
 export interface SiteConfig {
   name: string;
+  fullName: string;
   title: string;
   description: string;
   url: string;
@@ -75,7 +76,7 @@ export interface SiteConfig {
     subheadline: string;
   };
   social: {
-    github: string;
+    github?: string;
   };
   stats: {
     label: string;

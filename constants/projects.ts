@@ -2,12 +2,81 @@
 
 export const projects: Project[] = [
   {
-    slug: "emergent",
-    title: "Emergent — AI Full Stack Application Builder",
+    slug: "johns-jewelry",
+    title: "John's Jewelry",
     description:
-      "AI-driven SaaS platform that turns natural language into production-ready web applications — frontend, backend, database, and deployment included.",
+      "Shopify store for a fine jewelry brand — engagement rings, collection pages, and a product page with gold, size, and karat options.",
     longDescription:
-      "Emergent is an AI-powered application builder that enables users to create full-stack web and mobile apps through natural language instructions. I designed the intelligent generation workflow that converts requirements into React/Next.js interfaces, backend services, PostgreSQL schemas, and automated deployment pipelines — complete with authentication, subscriptions, and a dashboard for managing generated projects.",
+      "I designed and built the Shopify storefront for John's Jewelry. The homepage, product grids, collection blocks, and product page are meant to feel quiet and high-end, with a clear path from browse to checkout on desktop and mobile.",
+    category: "e-commerce",
+    featured: true,
+    technologies: [
+      "Shopify",
+      "Shopify Liquid",
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+    ],
+    challenge:
+      "The brand needed a store that felt as refined as the rings, without a crowded catalog or a confusing product page.",
+    solution:
+      "Customized the Shopify theme around lifestyle photography, clear collection navigation, and a product page with gold color, ring size, and karat options — plus a simple add-to-cart and buy-now flow.",
+    results: [
+      "Homepage and collections that keep the jewelry front and center",
+      "Product page with color, size, and karat options",
+      "Shopping flow that works on desktop and mobile",
+      "A storefront that feels premium without extra chrome",
+    ],
+    image: "/projects/johns-jewelry/1.png",
+    images: [
+      "/projects/johns-jewelry/1.png",
+      "/projects/johns-jewelry/2.png",
+      "/projects/johns-jewelry/3.png",
+      "/projects/johns-jewelry/4.png",
+    ],
+  },
+  {
+    slug: "truoba",
+    title: "Truoba",
+    description:
+      "Shopify site for modern house plans — ready-made collections, custom design, and a sticky menu that stays with you as you browse.",
+    longDescription:
+      "I built the Shopify storefront for Truoba, a hub for architects and home designers. Visitors can look through house plans, request a custom home, and read FAQs without losing their place — the navigation stays put while they move between pages.",
+    category: "e-commerce",
+    featured: true,
+    technologies: [
+      "Shopify",
+      "Shopify Liquid",
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+    ],
+    challenge:
+      "Truoba needed a store that felt like a design studio, not a generic catalog — plans, custom work, and support in one place, easy to move through.",
+    solution:
+      "Set up a Shopify theme around large architectural photography, featured plan grids, gallery and FAQ sections, and a sticky header so browsing house plans and custom-home pages stays uninterrupted.",
+    results: [
+      "Clear paths for ready-made plans and custom design",
+      "Sticky navigation across the store",
+      "Plan cards with size, beds, and baths up front",
+      "FAQ, gallery, and contact built into the same flow",
+    ],
+    image: "/projects/truoba/1.png",
+    images: [
+      "/projects/truoba/1.png",
+      "/projects/truoba/2.png",
+      "/projects/truoba/3.png",
+      "/projects/truoba/4.png",
+      "/projects/truoba/5.png",
+    ],
+  },
+  {
+    slug: "pushten",
+    title: "PushTen",
+    description:
+      "SaaS template marketplace for Next.js and AI app starters — browse landing pages and web apps, buy singles or the full vault, and get them delivered after checkout.",
+    longDescription:
+      "I built PushTen, a developer-focused marketplace for production-ready Next.js templates. Users can filter the gallery, buy individual templates or the full vault, and check out through Stripe — with auth, digital delivery, and AI-powered recommendations behind the scenes.",
     category: "saas",
     featured: true,
     technologies: [
@@ -15,225 +84,173 @@ export const projects: Project[] = [
       "React",
       "TypeScript",
       "Tailwind CSS",
-      "shadcn/ui",
       "Node.js",
-      "FastAPI",
       "PostgreSQL",
       "Supabase",
+      "Prisma",
+      "Stripe",
       "OpenAI",
-      "LangChain",
       "Docker",
-      "AWS",
       "Vercel",
     ],
     challenge:
-      "Building production-ready SaaS applications requires coordinating frontend UI, backend APIs, database design, AI orchestration, and deployment — a process that typically takes weeks and deep full-stack expertise.",
+      "Builders needed a place to find polished Next.js starters without starting from scratch — and a checkout flow that handles singles, bundles, and instant delivery.",
     solution:
-      "Architected an AI-assisted generation pipeline with OpenAI-powered coding agents and RAG, a Next.js builder interface, FastAPI/Node.js backend services for project lifecycle management, Supabase auth and subscriptions, reusable SaaS templates, and Docker-based CI/CD workflows deployed on AWS and Vercel.",
+      "Built the marketplace in Next.js with a filterable template gallery, Stripe payments, Supabase auth, PostgreSQL via Prisma, and automated digital delivery after purchase. Added OpenAI-powered recommendations to surface relevant templates.",
     results: [
-      "End-to-end app generation from natural language prompts",
-      "Integrated auth, billing, and project management in one platform",
-      "Automated deployment pipelines for generated applications",
-      "Reusable templates accelerating SaaS project scaffolding",
+      "Gallery with landing page and web app filters",
+      "Single-template and vault purchase flows",
+      "Auth, payments, and digital product delivery",
+      "AI recommendations to help users find the right starter",
     ],
-    liveUrl: "https://app.emergent.sh",
-    image: "/projects/emergent/cover.png",
+    image: "/projects/pushten/1.png",
     images: [
-      "/projects/emergent/cover.png",
-      "/projects/emergent/features.png",
-      "/projects/emergent/landing.png",
+      "/projects/pushten/1.png",
+      "/projects/pushten/2.png",
+      "/projects/pushten/3.png",
     ],
   },
   {
-    slug: "easychat",
-    title: "EasyChat — Appointment & CRM Platform",
+    slug: "local-news",
+    title: "Local News Platform",
     description:
-      "SaaS platform for businesses to manage appointments, CRM, and customer conversations over WhatsApp — with booking, waitlists, reminders, and Stripe payments.",
+      "Community news site that pulls local stories, events, and source articles into one place — with a CMS, SEO, and AI to keep the newsroom moving.",
     longDescription:
-      "EasyChat is a full-stack SaaS product for service businesses that need to schedule appointments, track customers, and handle WhatsApp conversations from one dashboard. I built the web application for day-to-day operations — online booking, waitlist management, automated reminders, Stripe payment integration, and OpenAI-powered assistance — backed by a NestJS API and PostgreSQL database.",
-    category: "saas",
-    featured: true,
-    technologies: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "NestJS",
-      "PostgreSQL",
-      "Stripe",
-      "OpenAI",
-      "WhatsApp",
-    ],
-    challenge:
-      "Service businesses juggle appointment scheduling, customer follow-ups, and WhatsApp messages across disconnected tools — leading to missed bookings, manual reminders, and poor customer visibility.",
-    solution:
-      "Built a unified SaaS dashboard with online booking and waitlist flows, CRM for customer records, WhatsApp conversation management, Stripe payments, OpenAI integration for smarter support, and automated reminder workflows on a NestJS and PostgreSQL backend.",
-    results: [
-      "Single dashboard for scheduling, CRM, and WhatsApp messaging",
-      "Online booking with waitlist and automated reminders",
-      "Stripe payment integration for paid appointments",
-      "OpenAI-powered assistance for customer conversations",
-    ],
-    liveUrl: "https://app.autoagendar.com/",
-    image: "/projects/easychat/1.png",
-    images: [
-      "/projects/easychat/1.png",
-      "/projects/easychat/2.png",
-      "/projects/easychat/3.png",
-    ],
-  },
-  {
-    slug: "ai-seo-visibility",
-    title: "AI Search Visibility & SEO Intelligence Platform",
-    description:
-      "AI-powered SEO and brand visibility platform that shows businesses how AI search engines see their website — with automated audits, AEO readiness scoring, and actionable recommendations.",
-    longDescription:
-      "An AI-driven SEO intelligence platform that helps companies monitor how their products and brands appear across AI search engines. I built the full-stack application combining technical SEO audits, Answer Engine Optimization (AEO) scoring, AI-powered recommendations, automated reporting, and data visualization — so teams can improve digital visibility in both traditional and AI-powered search.",
-    category: "saas",
-    featured: true,
-    technologies: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Python",
-      "Node.js",
-      "OpenAI",
-      "Tailwind CSS",
-    ],
-    challenge:
-      "Businesses have no visibility into how AI search engines interpret and cite their content — traditional SEO tools don't measure AEO readiness or provide AI-specific optimization guidance.",
-    solution:
-      "Built a Next.js platform with URL-based site scanning, 50+ technical SEO signal analysis, AEO readiness scoring with confidence intervals, LLM-powered prioritized recommendations, and automated reporting dashboards backed by Python and Node.js services.",
-    results: [
-      "SEO + AEO readiness score delivered in under 60 seconds",
-      "50+ on-page checks including meta tags, schema, and crawlability",
-      "AI-powered recommendations prioritized by impact",
-      "Automated reporting and data visualization for brand visibility",
-    ],
-    image: "/projects/ai-seo-visibility/1.png",
-    images: [
-      "/projects/ai-seo-visibility/1.png",
-      "/projects/ai-seo-visibility/2.png",
-    ],
-  },
-  {
-    slug: "fashion-ecommerce",
-    title: "Magda Butrym — Premium Fashion E-Commerce",
-    description:
-      "Premium fashion e-commerce platform with elegant product presentation, a smooth shopping experience, and robust backend support for orders and promotions.",
-    longDescription:
-      "A high-end fashion e-commerce platform built for a luxury brand, emphasizing editorial-style product storytelling and a refined shopping flow. I contributed as IT support across the stack — maintaining the React storefront, supporting Python backend services for order management and promotional campaigns, and ensuring reliable day-to-day operations for a global customer base.",
-    category: "e-commerce",
-    featured: true,
-    technologies: ["React", "JavaScript", "Python"],
-    challenge:
-      "Luxury fashion brands need e-commerce experiences that match the quality of their in-store presence — immersive product presentation, frictionless checkout, and dependable backend systems for orders, inventory, and promotions.",
-    solution:
-      "Supported and enhanced a premium React storefront with editorial hero layouts and elegant product galleries, integrated shopping cart and boutique flows, and maintained Python backend services handling order processing, promotions, and regional currency support.",
-    results: [
-      "Editorial product presentation aligned with luxury brand identity",
-      "Smooth end-to-end shopping experience from browse to checkout",
-      "Reliable backend support for orders and promotional campaigns",
-      "Multi-region storefront with boutique and assistance flows",
-    ],
-    image: "/projects/fashion-ecommerce/1.png",
-    images: [
-      "/projects/fashion-ecommerce/1.png",
-      "/projects/fashion-ecommerce/2.png",
-    ],
-  },
-  {
-    slug: "altru",
-    title: "AltruAI — Nonprofit Annual Report Builder",
-    description:
-      "AI-powered SaaS platform that helps nonprofits create and publish professional annual impact reports 10x faster with prompt-guided setup and a drag-and-drop editor.",
-    longDescription:
-      "AltruAI is an AI-enhanced annual report builder designed for nonprofit organizations. I built the platform to replace months of graphic design work with a seamless editor — guiding users through prompt-based setup so AI can draft content, applying brand guides with logos and colors, and publishing interactive digital reports or PDF exports in one click.",
-    category: "saas",
-    featured: true,
-    technologies: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "OpenAI",
-      "Node.js",
-      "PostgreSQL",
-    ],
-    challenge:
-      "Nonprofits need polished annual impact reports to communicate results to donors, but professional design tools require months of training and hiring designers is often beyond their budget.",
-    solution:
-      "Built a Next.js SaaS application with AI-guided report setup, a drag-and-drop editor with nonprofit-specific templates and modules, customizable brand theming, impact visualizations with charts and maps, and one-click publishing to interactive web or PDF formats.",
-    results: [
-      "AI-assisted first draft generation in minutes via prompt-guided setup",
-      "Professional annual report design without graphic design experience",
-      "Dual publish workflow — interactive digital reports and PDF export",
-      "Nonprofit-specific templates for donor impact and event recaps",
-    ],
-    liveUrl: "https://altru.ai/",
-    image: "/projects/altru/cover.png",
-    images: ["/projects/altru/cover.png"],
-  },
-  {
-    slug: "infinity-constellation",
-    title: "Infinity Constellation — AI Venture Studio",
-    description:
-      "Corporate website for an AI-native venture studio that builds category-defining professional services companies — showcasing portfolio, founders program, and company pillars.",
-    longDescription:
-      "Infinity Constellation is reinventing how AI-native businesses are built across professional services. I developed the marketing platform that communicates their build-not-buy philosophy, shared intelligence model, and portfolio of companies — with sections for founders, culture, openings, podcast content, and investor news.",
+      "I built a local news platform for community stories, articles, and events. Readers get a featured story, latest news, and upcoming events on a mobile-first layout. Editors get CMS workflows, SEO, analytics, and AI plus n8n automation so content can be processed and distributed without extra busywork.",
     category: "web-app",
     featured: true,
     technologies: [
-      "Webflow",
-      "JavaScript",
-      "CSS",
-      "CMS",
-      "Responsive Design",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "PostgreSQL",
+      "Supabase",
+      "Redis",
+      "FastAPI",
+      "OpenAI",
+      "n8n",
+      "AWS",
+      "Docker",
+      "Vercel",
     ],
     challenge:
-      "A bold venture studio needed a premium digital presence that conveys ambition, clarity, and credibility — while supporting frequent content updates across portfolio companies, news, and recruiting.",
+      "A local newsroom needed one site for stories, events, and partner articles — and a way to publish, optimize, and distribute that content without doing everything by hand.",
     solution:
-      "Designed and built a polished Webflow site with structured navigation, animated hero sections, portfolio company showcases, team and board profiles, testimonial blocks, and CMS-driven blog and podcast content — optimized for performance and mobile responsiveness.",
+      "Built the front end in Next.js with category navigation, featured and latest-news layouts, and event listings. Behind it: Express and FastAPI services, PostgreSQL and Redis on Supabase and AWS, plus OpenAI and n8n pipelines for processing and distribution. Added CMS workflows, SEO, and analytics so editors can see what is landing.",
     results: [
-      "Premium brand presence for a $17M-funded AI venture studio",
-      "CMS-driven content for portfolio, news, and job openings",
-      "Responsive design with immersive visual storytelling",
-      "Integrated founder application and contact flows",
+      "Featured stories, latest news, and upcoming events in one feed",
+      "CMS, SEO, and analytics for the editorial team",
+      "AI and n8n workflows for processing and distribution",
+      "Responsive, mobile-first reading experience",
     ],
-    liveUrl: "https://www.infinityconstellation.com/",
-    image: "/projects/infinity-constellation/cover.png",
-    images: ["/projects/infinity-constellation/cover.png"],
+    image: "/projects/local-news/1.png",
+    images: [
+      "/projects/local-news/1.png",
+      "/projects/local-news/2.png",
+    ],
   },
   {
-    slug: "mygreenlab",
-    title: "My Green Lab — Sustainable Science Platform",
+    slug: "olivia-helsinki",
+    title: "Olivia Helsinki",
     description:
-      "Global nonprofit platform accelerating sustainability in scientific research — certifications, educational programs, resources, and community engagement for labs worldwide.",
+      "Shopify store for a Finnish luxury fashion boutique — quiet layout, custom banners, and a shopping flow that stays elegant on every screen.",
     longDescription:
-      "My Green Lab sets the global benchmark for lab sustainability with trusted certifications used in over 50 countries. I contributed to the web platform that supports certification programs, ACT Ecolabel resources, educational content, case studies, events, and community tools — helping research organizations reduce waste, conserve energy, and cut carbon emissions.",
+      "I built the Shopify storefront for Olivia Helsinki, a luxury women's fashion boutique. The theme is customized around a minimal look: hero photography, collection grids, lifestyle galleries, and sale messaging that still feels like the brand. I added the apps they needed, set up SEO, and kept product management simple so the catalog can grow without losing the boutique feel.",
+    category: "e-commerce",
+    featured: true,
+    technologies: [
+      "Shopify",
+      "Shopify Liquid",
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+    ],
+    challenge:
+      "The boutique needed an online store that felt as considered as the clothes — not a generic theme with crowded grids and loud promo bars.",
+    solution:
+      "Installed and customized a premium Shopify theme: exclusive banners, Finnish navigation, collection sections, and a lifestyle gallery. Integrated essential apps, tightened SEO, and made merchandising easy to update so the store stays scalable.",
+    results: [
+      "A storefront that matches the boutique's quiet, luxury identity",
+      "Custom banners, collections, and lifestyle photography",
+      "Responsive shopping on desktop and mobile",
+      "SEO and product management set up to grow with the catalog",
+    ],
+    image: "/projects/olivia-helsinki/1.png",
+    images: [
+      "/projects/olivia-helsinki/1.png",
+      "/projects/olivia-helsinki/2.png",
+    ],
+  },
+  {
+    slug: "fashion-photography",
+    title: "Fashion Photography Studio",
+    description:
+      "WordPress site for an L.A. photostudio — portfolio galleries, package pricing, and a blog for studio news.",
+    longDescription:
+      "I built the WordPress site for a fashion photography studio in Los Angeles, using the Divi theme. The homepage leads into headshot and portfolio packages, a portrait gallery, and a clear path to the full work. Pricing tables make the packages easy to compare, and a blog keeps clients up to date on the studio.",
+    category: "web-app",
+    featured: true,
+    technologies: [
+      "WordPress",
+      "Divi",
+      "PHP",
+      "JavaScript",
+      "CSS3",
+      "HTML5",
+    ],
+    challenge:
+      "The studio needed a site that put the photographs first, while still making packages, prices, and booking info easy to find.",
+    solution:
+      "Customized Divi around a quiet layout: hero photography, service packages, galleries, and price tables. Added a blog for studio news so the site can keep publishing without a rebuild.",
+    results: [
+      "Portfolio galleries that let the portraits lead",
+      "Clear packages for headshots and fashion work",
+      "Price tables clients can compare on their own",
+      "A blog for news and studio updates",
+    ],
+    image: "/projects/fashion-photography/1.png",
+    images: [
+      "/projects/fashion-photography/1.png",
+      "/projects/fashion-photography/2.png",
+    ],
+  },
+  {
+    slug: "good-brands",
+    title: "Good Brands AG",
+    description:
+      "Multilingual WordPress site for a DACH venture firm — custom post types for companies, news, and investor pages.",
+    longDescription:
+      "I built the WordPress site for Good Brands AG, the portfolio manager of Judith Williams (known from Die Höhle der Löwen). The site is German and English, with custom post types so the team can manage companies, news, and investor content without touching the layout. Pitch-deck, investment focus, and company facts sit in a clean corporate structure.",
     category: "web-app",
     featured: true,
     technologies: [
       "WordPress",
       "PHP",
       "JavaScript",
-      "CSS",
-      "CMS",
-      "SEO",
+      "CSS3",
+      "HTML5",
     ],
     challenge:
-      "A global sustainability nonprofit needed a scalable website to deliver certification programs, educational resources, and community content to labs across 50+ countries — while remaining accessible and easy for non-technical staff to update.",
+      "A venture firm needed a bilingual site that could grow with new portfolio companies and news, without rebuilding pages every time.",
     solution:
-      "Built and maintained a WordPress platform with structured content types for programs, resources, case studies, and blog articles — optimized for SEO, accessibility, and multilingual reach with newsletter integration and donation flows.",
+      "Set up a multilingual WordPress build with custom post types for companies and news, plus structured pages for investment focus, how they work, and key facts. Editors can update content in German and English from the same CMS.",
     results: [
-      "Platform supporting certifications in 50+ countries worldwide",
-      "Structured content for programs, resources, and case studies",
-      "Community engagement through blog, events, and newsletter",
-      "SEO-optimized pages for global sustainable science outreach",
+      "German and English from the same WordPress install",
+      "Custom post types for companies, news, and related content",
+      "Clear paths for pitch decks, investor relations, and contact",
+      "A corporate site the team can keep current themselves",
     ],
-    liveUrl: "https://mygreenlab.org/",
-    image: "/projects/mygreenlab/cover.png",
-    images: ["/projects/mygreenlab/cover.png"],
+    image: "/projects/good-brands/1.png",
+    images: [
+      "/projects/good-brands/1.png",
+      "/projects/good-brands/2.png",
+      "/projects/good-brands/3.png",
+      "/projects/good-brands/4.png",
+      "/projects/good-brands/5.png",
+    ],
   },
 ];
 
@@ -266,6 +283,4 @@ export const projectCategories = [
   { id: "web-app", label: "Web App" },
   { id: "saas", label: "SaaS" },
   { id: "e-commerce", label: "E-Commerce" },
-  { id: "design-system", label: "Design System" },
-  { id: "mobile", label: "Mobile" },
 ] as const;

@@ -1,18 +1,27 @@
 import { siteConfig } from "@/constants/site";
 
 export function createPersonJsonLd() {
+  const [locality, countryName] = siteConfig.location.split(", ");
+
   return {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: siteConfig.name,
-    jobTitle: siteConfig.tagline,
+    name: siteConfig.fullName,
+    jobTitle: "Full Stack Developer",
     url: siteConfig.url,
     email: siteConfig.email,
-    sameAs: [siteConfig.social.github],
+    knowsLanguage: ["es", "en"],
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "Metropolitan Autonomous University",
+    },
+    ...(siteConfig.social.github
+      ? { sameAs: [siteConfig.social.github] }
+      : {}),
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Dalian",
-      addressCountry: "CN",
+      addressLocality: locality || siteConfig.location,
+      addressCountry: countryName === "Mexico" ? "MX" : countryName,
     },
   };
 }

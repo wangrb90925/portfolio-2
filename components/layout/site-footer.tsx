@@ -19,8 +19,8 @@ export function SiteFooter() {
               {siteConfig.name}
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              {siteConfig.tagline}. Crafting fast, accessible web products with
-              engineering rigor and design precision.
+              {siteConfig.tagline}. Building maintainable web applications with
+              React, TypeScript, Node.js, and Express.
             </p>
             <a
               href={`mailto:${siteConfig.email}`}
@@ -50,25 +50,27 @@ export function SiteFooter() {
               </ul>
             </div>
 
-            <div>
-              <h3 className="font-mono text-xs tracking-[0.15em] text-muted-foreground uppercase">
-                Connect
-              </h3>
-              <ul className="mt-4 space-y-2.5">
-                <li>
-                  <a
-                    href={siteConfig.social.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    <Code2 className="size-4" />
-                    GitHub
-                    <ArrowUpRight className="size-3 opacity-50" />
-                  </a>
-                </li>
-              </ul>
-            </div>
+            {siteConfig.social.github ? (
+              <div>
+                <h3 className="font-mono text-xs tracking-[0.15em] text-muted-foreground uppercase">
+                  Connect
+                </h3>
+                <ul className="mt-4 space-y-2.5">
+                  <li>
+                    <a
+                      href={siteConfig.social.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      <Code2 className="size-4" />
+                      GitHub
+                      <ArrowUpRight className="size-3 opacity-50" />
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            ) : null}
           </div>
         </div>
 

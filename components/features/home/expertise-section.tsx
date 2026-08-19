@@ -18,7 +18,7 @@ export function ExpertiseSection() {
         index="01"
         eyebrow="Expertise"
         title="What I build and how I build it"
-        description="Three disciplines, one owner — so nothing gets lost between design and deployment."
+        description="Three focus areas — frontend, APIs, and CMS or storefront work."
       />
 
       <div className="mt-14 grid gap-4 lg:grid-cols-3">

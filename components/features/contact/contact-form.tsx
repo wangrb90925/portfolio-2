@@ -111,18 +111,20 @@ export function ContactForm() {
             </FadeIn>
 
             <FadeIn delay={0.35}>
-              <a
-                href={siteConfig.social.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="signal-glow flex items-center justify-between rounded-xl border border-border bg-card px-5 py-4 text-sm text-muted-foreground transition-colors hover:border-brand/25 hover:text-foreground"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <Code2 className="size-4" />
-                  GitHub
-                </span>
-                <ArrowUpRight className="size-3.5 opacity-50" />
-              </a>
+              {siteConfig.social.github ? (
+                <a
+                  href={siteConfig.social.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="signal-glow flex items-center justify-between rounded-xl border border-border bg-card px-5 py-4 text-sm text-muted-foreground transition-colors hover:border-brand/25 hover:text-foreground"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Code2 className="size-4" />
+                    GitHub
+                  </span>
+                  <ArrowUpRight className="size-3.5 opacity-50" />
+                </a>
+              ) : null}
             </FadeIn>
 
             <FadeIn delay={0.45}>

@@ -3,45 +3,9 @@
 import Link from "next/link";
 import { ArrowRight, Code2, Mail } from "lucide-react";
 import { siteConfig } from "@/constants/site";
-import { testimonials } from "@/constants/testimonials";
-import { staggerStep } from "@/lib/anime/constants";
 import { Section } from "@/components/layout/section";
-import { SectionHeading } from "@/components/layout/section-heading";
 import { FadeIn } from "@/components/shared/fade-in";
 import { Button } from "@/components/ui/button";
-
-export function TestimonialsSection() {
-  return (
-    <Section id="testimonials">
-      <SectionHeading
-        index="05"
-        eyebrow="Testimonials"
-        title="Trusted by founders and product teams"
-        align="center"
-      />
-
-      <div className="mt-14 grid gap-4 md:grid-cols-3">
-        {testimonials.map((testimonial, index) => (
-          <FadeIn key={testimonial.id} delay={index * staggerStep} as="blockquote" className="flex h-full flex-col rounded-xl border border-border bg-card p-6 lg:p-7">
-            <p className="flex-1 text-sm leading-relaxed text-muted-foreground">
-              &ldquo;{testimonial.quote}&rdquo;
-            </p>
-            <footer className="mt-6 border-t border-border pt-5">
-              <cite className="not-italic">
-                <p className="text-sm font-semibold text-foreground">
-                  — {testimonial.name}
-                </p>
-                <p className="mt-0.5 font-mono text-xs text-muted-foreground">
-                  {testimonial.role}, {testimonial.company}
-                </p>
-              </cite>
-            </footer>
-          </FadeIn>
-        ))}
-      </div>
-    </Section>
-  );
-}
 
 export function ContactCtaSection() {
   return (
@@ -58,7 +22,8 @@ export function ContactCtaSection() {
               Have an exciting project you need help with?
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              Send a message or reach out directly — I respond within 24 hours.
+              Send a message or reach out directly — I typically respond within
+              a day.
             </p>
 
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -83,17 +48,19 @@ export function ContactCtaSection() {
               </Button>
             </div>
 
-            <div className="mt-8 flex items-center justify-center">
-              <a
-                href={siteConfig.social.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
-              >
-                <Code2 className="size-4" />
-                GitHub
-              </a>
-            </div>
+            {siteConfig.social.github ? (
+              <div className="mt-8 flex items-center justify-center">
+                <a
+                  href={siteConfig.social.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  <Code2 className="size-4" />
+                  GitHub
+                </a>
+              </div>
+            ) : null}
           </div>
         </div>
       </FadeIn>

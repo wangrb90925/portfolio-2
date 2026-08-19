@@ -26,53 +26,38 @@ export const techBrands: Record<TechName, TechBrand> = {
   React: {
     color: { type: "fixed", color: "#61DAFB", glow: "rgba(97, 218, 251, 0.45)" },
   },
-  "Next.js": {
-    color: { type: "theme" },
-  },
   TypeScript: {
     color: { type: "fixed", color: "#3178C6", glow: "rgba(49, 120, 198, 0.45)" },
+  },
+  JavaScript: {
+    color: { type: "fixed", color: "#F7DF1E", glow: "rgba(247, 223, 30, 0.45)" },
   },
   "Node.js": {
     color: { type: "fixed", color: "#339933", glow: "rgba(51, 153, 51, 0.45)" },
   },
-  Python: {
-    color: { type: "fixed", color: "#3776AB", glow: "rgba(55, 118, 171, 0.45)" },
-  },
-  FastAPI: {
-    color: { type: "fixed", color: "#009688", glow: "rgba(0, 150, 136, 0.45)" },
+  Express: {
+    color: { type: "theme" },
   },
   PostgreSQL: {
     color: { type: "fixed", color: "#336791", glow: "rgba(51, 103, 145, 0.45)" },
   },
-  MongoDB: {
-    color: { type: "fixed", color: "#47A248", glow: "rgba(71, 162, 72, 0.45)" },
+  MySQL: {
+    color: { type: "fixed", color: "#4479A1", glow: "rgba(68, 121, 161, 0.45)" },
   },
-  Supabase: {
-    color: { type: "fixed", color: "#3ECF8E", glow: "rgba(62, 207, 142, 0.45)" },
+  PHP: {
+    color: { type: "fixed", color: "#777BB4", glow: "rgba(119, 123, 180, 0.45)" },
   },
-  OpenAI: {
-    color: { type: "fixed", color: "#10A37F", glow: "rgba(16, 163, 127, 0.45)" },
+  WordPress: {
+    color: { type: "fixed", color: "#21759B", glow: "rgba(33, 117, 155, 0.45)" },
   },
-  n8n: {
-    color: { type: "fixed", color: "#EA4B71", glow: "rgba(234, 75, 113, 0.45)" },
-  },
-  "Tailwind CSS": {
-    color: { type: "fixed", color: "#06B6D4", glow: "rgba(6, 182, 212, 0.45)" },
+  Shopify: {
+    color: { type: "fixed", color: "#96BF48", glow: "rgba(150, 191, 72, 0.45)" },
   },
   Docker: {
     color: { type: "fixed", color: "#2496ED", glow: "rgba(36, 150, 237, 0.45)" },
   },
-  AWS: {
-    color: { type: "fixed", color: "#FF9900", glow: "rgba(255, 153, 0, 0.45)" },
-  },
-  DigitalOcean: {
-    color: { type: "fixed", color: "#0080FF", glow: "rgba(0, 128, 255, 0.45)" },
-  },
-  Vercel: {
-    color: { type: "theme" },
-  },
-  Express: {
-    color: { type: "theme" },
+  Git: {
+    color: { type: "fixed", color: "#F05032", glow: "rgba(240, 80, 50, 0.45)" },
   },
 };
 

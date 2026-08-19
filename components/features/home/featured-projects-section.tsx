@@ -22,7 +22,7 @@ type FilterId = "all" | ProjectCategory;
 
 export function FeaturedProjectsSection() {
   const [activeFilter, setActiveFilter] = useState<FilterId>("all");
-  const spotlight = featuredProjects[0];
+  const spotlight = featuredProjects[featuredProjects.length - 1];
 
   const filterCounts = useMemo(() => {
     const counts: Record<string, number> = { all: projects.length };
@@ -48,8 +48,8 @@ export function FeaturedProjectsSection() {
         <SectionHeading
           index="02"
           eyebrow="Work"
-          title="Products built to perform under real constraints"
-          description="Case studies spanning SaaS, commerce, and design systems — each focused on measurable outcomes."
+          title="Selected work from recent teams"
+          description="WordPress sites, local news platforms, SaaS marketplaces, and Shopify storefronts."
         />
         <Button
           nativeButton={false}
